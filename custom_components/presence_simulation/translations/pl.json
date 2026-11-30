@@ -14,6 +14,7 @@
                     "interval": "Częstotliwość odświeżania (w sekundach)",
                     "restore": "Przywróć stan po symulacji",
                     "random": "Dodaj losowy czas przełączania encji. Ten parametr określa maksymalny czas w sekundach",
+                    "cover_position_debounce": "Filtrowanie pośrednich pozycji rolet (w sekundach, 0 = wyłączone)",
                     "unavailable_as_off": "Consider Unavailable status as Off"
                 }
             }
@@ -33,6 +34,7 @@
                     "interval": "Częstotliwość odświeżania (w sekundach)",
                     "restore": "Przywróć stan po symulacji",
                     "random": "Dodaj losowy czas przełączania encji. Ten parametr określa maksymalny czas w sekundach",
+                    "cover_position_debounce": "Filtrowanie pośrednich pozycji rolet (w sekundach, 0 = wyłączone)",
                     "unavailable_as_off": "Consider Unavailable status as Off"
                 }
             }

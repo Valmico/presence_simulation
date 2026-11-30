@@ -17,6 +17,7 @@
                     "interval": "Poll interval (in seconds)",
                     "restore": "Restore state after simulation",
                     "random": "Add a random time for switching entities. This parameter define the max time in seconds",
+                    "cover_position_debounce": "Cover position debounce (seconds, 0 = disabled)",
                     "unavailable_as_off": "Consider Unavailable status as Off",
 					"brightness": "Brightness to be used if light allows the feature"
                 }
@@ -37,6 +38,7 @@
                     "interval": "Poll interval (in seconds)",
                     "restore": "Restore state after simulation",
                     "random": "Add a random time for switching entities. This parameter define the max time in seconds",
+                    "cover_position_debounce": "Cover position debounce (seconds, 0 = disabled)",
                     "unavailable_as_off": "Consider Unavailable status as Off",
 					"brightness": "Brightness to be used if light allows the feature"
                 }

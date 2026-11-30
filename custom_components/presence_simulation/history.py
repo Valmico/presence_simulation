@@ -54,6 +54,59 @@ class HistoryManager:
         return filtered
 
     @staticmethod
+    def filter_cover_positions(
+        history: Dict[str, List[Any]], debounce: int
+    ) -> Dict[str, List[Any]]:
+        """Keep the last reported position in each burst of cover changes.
+
+        Preserve the first (initial) state, non-position events and tilt
+        changes. Work on original timestamps, before replay randomization.
+        """
+        if debounce <= 0:
+            return history
+
+        def position(state):
+            if state.state == "closed":
+                return 0
+            if state.state == "open":
+                value = state.attributes.get("current_position")
+                if isinstance(value, (int, float)) and 0 <= value <= 100:
+                    return value
+            return None
+
+        filtered = dict(history)
+        for entity_id, states in history.items():
+            if not entity_id.startswith("cover.") or len(states) < 3:
+                continue
+            # Walk backwards; the next position report need not itself survive.
+            # This also handles movements longer than the debounce interval.
+            kept = [True] * len(states)
+            next_state = None
+            for i in range(len(states) - 1, 0, -1):
+                state = states[i]
+                current = position(state)
+                if current is None:
+                    # Motion-only reports are not replayed by the controller.
+                    # Unknown/unavailable and covers without position data
+                    # break the burst instead of bridging a data gap.
+                    if state.state not in ("opening", "closing"):
+                        next_state = None
+                    continue
+                if next_state is not None:
+                    gap = (next_state.last_updated - state.last_updated).total_seconds()
+                    previous = states[i - 1]
+                    tilt = state.attributes.get("current_tilt_position")
+                    same_tilt = (
+                        tilt == previous.attributes.get("current_tilt_position")
+                        == next_state.attributes.get("current_tilt_position")
+                    )
+                    if 0 <= gap <= debounce and same_tilt:
+                        kept[i] = False
+                next_state = state
+            filtered[entity_id] = [s for i, s in enumerate(states) if kept[i]]
+        return filtered
+
+    @staticmethod
     def filter_out_undefined(
         history: Dict[str, List[Any]], filter_out_unavailable: bool
     ) -> Dict[str, List[Any]]:

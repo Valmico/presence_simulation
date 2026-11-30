@@ -417,6 +417,17 @@ class PresenceSimulationServices:
     ) -> None:
         """Start replay tasks from recorder history or a persisted snapshot."""
         entity = self._get_switch_entity()[switch_id]
+        if entity.cover_position_debounce > 0:
+            cover_history = {
+                key: value for key, value in history.items() if key.startswith("cover.")
+            }
+            cover_history = HistoryManager.remove_redundant_states(cover_history)
+            history = {
+                **history,
+                **HistoryManager.filter_cover_positions(
+                    cover_history, entity.cover_position_debounce
+                ),
+            }
         filtered_history = HistoryManager.filter_out_undefined(history, not entity.unavailable_as_off)
         filtered_history = HistoryManager.remove_redundant_states(filtered_history)
         _LOGGER.debug("history after filtering: %s", filtered_history)

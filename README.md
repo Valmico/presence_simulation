@@ -130,3 +130,8 @@ name of your own Presence Simulation switch before adding the card to a dashboar
 Liked some of my work? Buy me a coffee (or more likely a beer)
 
 <a href="https://www.buymeacoffee.com/slashback" target="_blank"><img src="https://bmc-cdn.nyc3.digitaloceanspaces.com/BMC-button-images/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
+
+
+### Cover position debounce (seconds)
+
+Optional setting (0–3600 seconds, default 0 = disabled). For each cover, intermediate position reports followed by another position report within the configured interval are skipped. The last report in each burst is replayed at its original historical time (subject to normal randomization). Start with 30 seconds; short intentional stops within the interval may also be skipped. The initial state, tilt changes and availability boundaries present in the history are retained. The filter also runs when replaying a saved snapshot, but cannot recover reports previously removed from that snapshot. Other entity types are unaffected. Change the setting through the integration's options and restart the simulation to rebuild its schedule.

@@ -66,6 +66,9 @@ class PresenceSimulationSwitch(SwitchEntity,RestoreEntity):
         self._restore = conf["restore"]
         self._unavailable_as_off = conf.get("unavailable_as_off", False)
         self._brightness = conf.get("brightness", 0)
+        self._cover_position_debounce = int(conf.get(
+            "cover_position_debounce", config.data.get("cover_position_debounce", 0)
+        ))
         self._history_end = conf.get("history_end", "")
         self._use_snapshot = False
         self.reset_default_values()
@@ -199,6 +202,10 @@ class PresenceSimulationSwitch(SwitchEntity,RestoreEntity):
     @property
     def brightness(self):
         return self._brightness_overriden
+    @property
+    def cover_position_debounce(self):
+        return self._cover_position_debounce
+
     @property
     def interval(self):
         return self._interval

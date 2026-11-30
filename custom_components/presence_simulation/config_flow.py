@@ -21,6 +21,7 @@ DELTA_VALIDATOR = vol.All(vol.Coerce(int), vol.Range(min=1, max=365))
 INTERVAL_VALIDATOR = vol.All(vol.Coerce(int), vol.Range(min=5, max=3600))
 RANDOM_VALIDATOR = vol.All(vol.Coerce(int), vol.Range(min=0, max=86400))
 BRIGHTNESS_VALIDATOR = vol.All(vol.Coerce(int), vol.Range(min=0, max=100))
+COVER_DEBOUNCE_VALIDATOR = vol.All(vol.Coerce(int), vol.Range(min=0, max=3600))
 
 
 class PresenceSimulationConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -42,6 +43,7 @@ class PresenceSimulationConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             vol.Required("interval", default=DEFAULT_INTERVAL): INTERVAL_VALIDATOR,
             vol.Required("restore", default=False): bool,
             vol.Required("random", default=0): RANDOM_VALIDATOR,
+            vol.Required("cover_position_debounce", default=0): COVER_DEBOUNCE_VALIDATOR,
             vol.Required("unavailable_as_off", default=False): bool,
             vol.Required("brightness", default=0): BRIGHTNESS_VALIDATOR,
         }
@@ -136,6 +138,13 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             vol.Required("interval", default=interval): INTERVAL_VALIDATOR,
             vol.Required("restore", default=restore): bool,
             vol.Required("random", default=random): RANDOM_VALIDATOR,
+            vol.Required(
+                "cover_position_debounce",
+                default=self.config_entry.options.get(
+                    "cover_position_debounce",
+                    self.config_entry.data.get("cover_position_debounce", 0),
+                ),
+            ): COVER_DEBOUNCE_VALIDATOR,
             vol.Required("unavailable_as_off", default=unavailable_as_off): bool,
             vol.Required("brightness", default=brightness): BRIGHTNESS_VALIDATOR,
         }
