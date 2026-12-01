@@ -1,13 +1,18 @@
 {
   "domain": "presence_simulation",
-  "name": "Presence Simulation",
+  "name": "Presence Simulation (Valmico)",
   "codeowners": [
+    "@Valmico",
     "@slashback100"
   ],
   "config_flow": true,
-  "dependencies": ["history", "recorder", "scene"],
-  "documentation": "https://github.com/slashback100/presence_simulation",
+  "dependencies": [
+    "history",
+    "recorder",
+    "scene"
+  ],
+  "documentation": "https://github.com/Valmico/presence_simulation",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/slashback100/presence_simulation/issues",
-  "version": "7.1.1-dev.1"
+  "issue_tracker": "https://github.com/Valmico/presence_simulation/issues",
+  "version": "7.1.1"
 }

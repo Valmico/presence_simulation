@@ -1,8 +1,10 @@
 *Please :star: this repo if you find it useful*
 
-# Presence Simulation
+# Presence Simulation (Valmico)
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/hacs/integration)
+Community fork maintained by [Valmico](https://github.com/Valmico), based on [Presence Simulation by slashback100](https://github.com/slashback100/presence_simulation). Original authorship and license are retained. This fork adds configurable cover position debouncing to avoid replaying intermediate roller shutter positions.
+
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 
 This Home Assistant component aim to provide a presence simulation in your home while you are away. It will turn on & off lights, switches, covers... based on your history.
 
@@ -37,7 +39,7 @@ The Home Assistant component [Light Reilluminator](https://github.com/ronaldheft
 # Installation
 ## Option 1 (recommended)
 - Have [HACS](https://hacs.xyz/) installed, this will allow you to easily manage and track updates.
-- You can either search for "Presence Simulation" or use this link [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?repository=presence_simulation&category=Integration&owner=slashback100).
+- Add `https://github.com/Valmico/presence_simulation` as a custom Integration repository in HACS, then search for "Presence Simulation (Valmico)" or use this link [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?repository=presence_simulation&category=Integration&owner=Valmico).
 - Click Install below the found integration.
 - Restart Home Assistant
 
